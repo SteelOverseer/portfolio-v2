@@ -7,7 +7,7 @@
       <div class="uses-card highlight-card">
         <h3>Development Machine</h3>
         <p>
-          While working on my own projects or contributing to my friends startup I use a 
+          While working on my own projects or contributing to my friend's startup I use a 
           <a class="beam-link beam-hover" href="https://system76.com/laptops/lemur" target="_blank" rel="noopener noreferrer">
             System76 Lemur Pro
           </a>.
@@ -29,12 +29,12 @@
         </p>
         <p>
           <br>
-          I also use a <a class="beam-link beam-hover" href="https://www.amazon.com/dp/B0CX18LHWS?ref_=ppx_hzsearch_conn_dt_b_fed_asin_title_1&th=1" target="_blank" rel="noopener noreferrer">verticle mouse</a>, doubling down on the ergonomics.
+          I also use a <a class="beam-link beam-hover" href="https://www.amazon.com/dp/B0CX18LHWS?ref_=ppx_hzsearch_conn_dt_b_fed_asin_title_1&th=1" target="_blank" rel="noopener noreferrer">vertical mouse</a>, doubling down on the ergonomics.
         </p>
       </div>
 
       <div class="uses-card">
-        <h3>Gaming Maching</h3>
+        <h3>Gaming Machine</h3>
         <p>I built this pc myself, handpicking parts for the most performance I can get:</p>
         <ul class="specs-list">
           <li><strong>CPU:</strong> AMD Ryzen 5 5600X (3.7 GHz 6-Core)</li>
@@ -56,10 +56,12 @@
           the red switches to be more friendly on my fingers.
         </p>
         <p>
+          <br>
           My mouse is a <a class="beam-link beam-hover" href="https://www.amazon.com/dp/B07L4BM851?ref_=ppx_hzsearch_conn_dt_b_fed_asin_title_2&th=1" target="_blank" rel="noopener noreferrer">Logitech Gaming mouse</a>
           for custom configuration per game and plenty of buttons.
         </p>
         <p>
+          <br>
           My headset is also <a class="beam-link beam-hover" href="https://www.amazon.com/dp/B081415GCS?ref_=ppx_hzsearch_conn_dt_b_fed_asin_title_2&th=1" target="_blank" rel="noopener noreferrer">Logitech</a>, just to stay on brand.
         </p>
       </div>
@@ -85,17 +87,17 @@
           <p>
             <strong>Visual Studio Code</strong>, customized with extensions for the various programming languages I use.
             I found <a class="beam-link beam-hover" href="https://marketplace.visualstudio.com/items?itemName=qwtel.sqlite-viewer" target="_blank" rel="noopener noreferrer">this extension</a> for sqlite
-            particulary useful building this site.
+            particularly useful building this site.
           </p>
         </div>
 
         <div class="uses-card">
           <h3>Terminal &amp; Shell</h3>
           <p>
-            I found <a class="beam-link beam-hover" href="https://wezfurlong.org/wezterm/index.html" target="_blank" rel="noopener noreferrer">Wezterm</a> 
-            looking for a terminal with tabs or split views. It's been very useful with projects that need multiple sources running.
+            I use <a class="beam-link beam-hover" href="https://alacritty.org/" target="_blank" rel="noopener noreferrer">Alacritty</a>,
+            the fast, GPU-accelerated terminal that ships as the default on Omarchy.
             <br>
-            I customized wezterm with the <a class="beam-link beam-hover" href="https://starship.rs/" target="_blank" rel="noopener noreferrer">Starship</a> prompt.
+            My shell is bash with the <a class="beam-link beam-hover" href="https://starship.rs/" target="_blank" rel="noopener noreferrer">Starship</a> prompt.
           </p>
         </div>
 
@@ -104,7 +106,7 @@
           <p>
             Dark mode <i>everywhere</i>.
             <br>
-            I am currently enjoying the <a class="beam-link beam-hover" href="https://catppuccin.com/" target="_blank" rel="noopener noreferrer">Catppuccin Mocha</a> theme, which I applied to both VS Code and Wezterm.
+            I am currently enjoying the <a class="beam-link beam-hover" href="https://catppuccin.com/" target="_blank" rel="noopener noreferrer">Catppuccin Mocha</a> theme, applied system-wide through Omarchy's theming and in VS Code.
           </p>
         </div>
       </div>
@@ -171,7 +173,6 @@
     padding: 1.5rem;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
     transition: border-color 0.2s ease, transform 0.2s ease;
 
