@@ -20,6 +20,46 @@ const fetchGames = async (url) => {
   }
 }
 
+const STEAM_ASSET_BASE = 'https://shared.akamai.steamstatic.com/store_item_assets/'
+
+/**
+ * Looks up current portrait (600x900) art for each app. The unhashed
+ * `/steam/apps/{appid}/library_600x900.jpg` URL is frozen at old art, so the
+ * hashed paths have to come from the store API. Falls back to the header image
+ * when a game has no library capsule.
+ * @param {(string | number)[]} appids
+ * @returns {Promise<Record<string, string>>} appid -> image URL
+ */
+const fetchGameArt = async (appids) => {
+  if (appids.length === 0) return {}
+  const input = {
+    ids: appids.map((appid) => ({ appid: Number(appid) })),
+    context: { language: 'english', country_code: 'US' },
+    data_request: { include_assets: true }
+  }
+  const url = `https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json=${encodeURIComponent(JSON.stringify(input))}`
+  try {
+    const resp = await fetch(url)
+    if (!resp.ok) {
+      console.error(`Steam store request failed: ${resp.status} ${resp.statusText}`)
+      return {}
+    }
+    const json = await resp.json()
+    /** @type {Record<string, string>} */
+    const art = {}
+    for (const item of json?.response?.store_items ?? []) {
+      const assets = item?.assets
+      const file = assets?.library_capsule ?? assets?.header
+      if (!assets?.asset_url_format || !file) continue
+      art[item.appid] = STEAM_ASSET_BASE + assets.asset_url_format.replace('${FILENAME}', file)
+    }
+    return art
+  } catch (err) {
+    console.error('Steam store request error:', err instanceof Error ? err.message : err)
+    return {}
+  }
+}
+
 // Fills in "too busy ___ to pick up a game lately" when nothing was played recently
 const busyPhrases = [
   'building decks',
@@ -39,7 +79,16 @@ export const load = async () => {
     fetchGames(getRecentlyPlayedURL)
   ])
 
+  const topFiveGames = [...ownedGames]
+    .sort((a, b) => b.playtime_forever - a.playtime_forever)
+    .slice(0, 5)
+  const latestGame = recentlyPlayed[0]
+
+  const gameArt = await fetchGameArt(
+    [...new Set([...topFiveGames, latestGame].filter(Boolean).map((game) => game.appid))]
+  )
+
   const busyPhrase = busyPhrases[Math.floor(Math.random() * busyPhrases.length)]
 
-  return { ownedGames, recentlyPlayed, busyPhrase }
+  return { topFiveGames, latestGame, gameArt, busyPhrase }
 };

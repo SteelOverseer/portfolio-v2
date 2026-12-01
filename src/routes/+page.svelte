@@ -22,10 +22,17 @@
 
   let { data } = $props()
   /** @type { OwnedGame[] } */
-  const topFiveGames = $derived([...(data?.ownedGames ?? [])].sort((a, b) => b.playtime_forever - a.playtime_forever).slice(0,5));
+  const topFiveGames = $derived(data?.topFiveGames ?? []);
 
   /** @type { RecentlyPlayedGame | undefined } */
-  const latestGame = $derived(data?.recentlyPlayed?.[0])
+  const latestGame = $derived(data?.latestGame)
+
+  /**
+   * Current art from the store API, or the legacy URL if the lookup failed.
+   * @param {string} appid
+   */
+  const gameArt = (appid) =>
+    data?.gameArt?.[appid] ?? `https://steamcdn-a.akamaihd.net/steam/apps/${appid}/library_600x900.jpg`
 </script>
 
 <div id="about">
@@ -49,7 +56,7 @@
       {#each topFiveGames as game}
         <div class="steam-game">
           <img 
-            src={`https://steamcdn-a.akamaihd.net/steam/apps/${game.appid}/library_600x900.jpg`} 
+            src={gameArt(game.appid)} 
             alt={game.name}
             width="200"
             height="300"
@@ -77,7 +84,7 @@
       {#if latestGame}
         <div class="steam-game">
           <img 
-            src={`https://steamcdn-a.akamaihd.net/steam/apps/${latestGame.appid}/library_600x900.jpg`} 
+            src={gameArt(latestGame.appid)} 
             alt={latestGame.name}
             width="200"
             height="300"
