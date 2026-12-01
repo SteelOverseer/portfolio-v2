@@ -1,15 +1,5 @@
 <script>
 /**
-  * @typedef {Object} RecentlyPlayedGame
-  * @property {string} appid
-  * @property {string} name
-  * @property {number} playtime_2weeks
-  * @property {number} playtime_forever
-  * @property {string} img_icon_url
-  * @property {string} img_logo_url
-*/
-
-/**
   * @typedef {Object} OwnedGame
   * @property {string} appid
   * @property {string} name
@@ -18,13 +8,14 @@
   * @property {string} img_icon_url
   * @property {string} img_logo_url
   * @property {boolean} has_community_visible_stats
+  * @property {number} rtime_last_played
 */
 
   let { data } = $props()
   /** @type { OwnedGame[] } */
   const topFiveGames = $derived(data?.topFiveGames ?? []);
 
-  /** @type { RecentlyPlayedGame | undefined } */
+  /** @type { OwnedGame | undefined } */
   const latestGame = $derived(data?.latestGame)
 
   /**

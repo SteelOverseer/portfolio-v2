@@ -60,6 +60,8 @@ const fetchGameArt = async (appids) => {
   }
 }
 
+const RECENT_WINDOW_SECONDS = 14 * 24 * 60 * 60
+
 // Fills in "too busy ___ to pick up a game lately" when nothing was played recently
 const busyPhrases = [
   'building decks',
@@ -72,17 +74,19 @@ const busyPhrases = [
 
 export const load = async () => {
   const getOwnedGamesURL = `https://api.steampowered.com/IPlayerService/GetOwnedGames/v0001/?key=${STEAM_API_KEY}&steamid=${STEAM_USER_ID}&format=json&include_appinfo=true`
-  const getRecentlyPlayedURL = `https://api.steampowered.com/IPlayerService/GetRecentlyPlayedGames/v0001/?key=${STEAM_API_KEY}&steamid=${STEAM_USER_ID}&format=json&count=1`
-
-  const [ownedGames, recentlyPlayed] = await Promise.all([
-    fetchGames(getOwnedGamesURL),
-    fetchGames(getRecentlyPlayedURL)
-  ])
+  const ownedGames = await fetchGames(getOwnedGamesURL)
 
   const topFiveGames = [...ownedGames]
     .sort((a, b) => b.playtime_forever - a.playtime_forever)
     .slice(0, 5)
-  const latestGame = recentlyPlayed[0]
+
+  // GetRecentlyPlayedGames sorts by playtime over the last two weeks, not by
+  // recency, so pick the most recently launched game from the owned list instead.
+  // Anything older than two weeks counts as not playing lately.
+  const recentCutoff = Date.now() / 1000 - RECENT_WINDOW_SECONDS
+  const latestGame = ownedGames
+    .filter((game) => (game.rtime_last_played ?? 0) > recentCutoff)
+    .sort((a, b) => b.rtime_last_played - a.rtime_last_played)[0]
 
   const gameArt = await fetchGameArt(
     [...new Set([...topFiveGames, latestGame].filter(Boolean).map((game) => game.appid))]
