@@ -72,7 +72,16 @@ const busyPhrases = [
   'tweaking my Omarchy setup'
 ]
 
-export const load = async () => {
+/** @type {import('./$types').PageServerLoad} */
+export const load = async ({ setHeaders }) => {
+  // Steam data barely changes minute to minute, so let the browser reuse it on
+  // back/forward navigation and let Netlify's CDN serve it to other visitors,
+  // refreshing in the background once it goes stale.
+  setHeaders({
+    'cache-control': 'public, max-age=900',
+    'netlify-cdn-cache-control': 'public, durable, s-maxage=900, stale-while-revalidate=86400'
+  })
+
   const getOwnedGamesURL = `https://api.steampowered.com/IPlayerService/GetOwnedGames/v0001/?key=${STEAM_API_KEY}&steamid=${STEAM_USER_ID}&format=json&include_appinfo=true`
   const ownedGames = await fetchGames(getOwnedGamesURL)
 
