@@ -34,15 +34,6 @@ let flipped = $state(false)
 let activeMobileCard = $state(null);
 let mobileFlip = $state(0)
 
-let commanders = $derived(selectedDeck?.commanders || null);  
-let creatures = $derived(selectedDeck ? getCardsByType(selectedDeck.mainboard, 'creature') : []);
-let instants = $derived(selectedDeck ? getCardsByType(selectedDeck.mainboard, 'instant') : []);
-let planeswalkers = $derived(selectedDeck ? getCardsByType(selectedDeck.mainboard, 'planeswalker') : []);
-let sorceries = $derived(selectedDeck ? getCardsByType(selectedDeck.mainboard, 'sorcery') : []);
-let artifacts = $derived(selectedDeck ? getCardsByType(selectedDeck.mainboard, 'artifact').filter(c => !c.type_line.toLowerCase().includes('creature')) : []);
-let enchantments = $derived(selectedDeck ? getCardsByType(selectedDeck.mainboard, 'enchantment').filter(c => !c.type_line.toLowerCase().includes('creature')) : []);
-let lands = $derived(selectedDeck ? getCardsByType(selectedDeck.mainboard, 'land').filter(c => !c.type_line.toLowerCase().includes('creature')) : []);
-
 const getCardsByType = (cards, type) => {
   return cards.filter(card => {
     if(card.error) {
@@ -56,6 +47,15 @@ const getCardsByType = (cards, type) => {
     return cardType.includes(type)
   })
 }
+
+let commanders = $derived(selectedDeck?.commanders || null);  
+let creatures = $derived(selectedDeck ? getCardsByType(selectedDeck.mainboard, 'creature') : []);
+let instants = $derived(selectedDeck ? getCardsByType(selectedDeck.mainboard, 'instant') : []);
+let planeswalkers = $derived(selectedDeck ? getCardsByType(selectedDeck.mainboard, 'planeswalker') : []);
+let sorceries = $derived(selectedDeck ? getCardsByType(selectedDeck.mainboard, 'sorcery') : []);
+let artifacts = $derived(selectedDeck ? getCardsByType(selectedDeck.mainboard, 'artifact').filter(c => !c.type_line.toLowerCase().includes('creature')) : []);
+let enchantments = $derived(selectedDeck ? getCardsByType(selectedDeck.mainboard, 'enchantment').filter(c => !c.type_line.toLowerCase().includes('creature')) : []);
+let lands = $derived(selectedDeck ? getCardsByType(selectedDeck.mainboard, 'land').filter(c => !c.type_line.toLowerCase().includes('creature')) : []);
 
 const handleHover = (value) => {
   hoveredCard = value;

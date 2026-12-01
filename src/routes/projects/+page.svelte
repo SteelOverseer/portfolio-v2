@@ -121,22 +121,6 @@
     color: #ffffff;
   }
 
-  .projects-header {
-    margin-bottom: 3rem;
-    
-    h1 {
-      font-size: 2.5rem;
-      margin-bottom: 0.5rem;
-      color: #ffffff;
-    }
-    
-    p {
-      color: #b3b3b3;
-      font-size: 1.1rem;
-      margin: 0;
-    }
-  }
-
   .cards-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));

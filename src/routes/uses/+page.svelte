@@ -131,19 +131,6 @@
     color: var(--text-main);
   }
 
-  .uses-header {
-    margin-bottom: 3rem;
-    h1 {
-      font-size: 2.5rem;
-      margin-bottom: 0.5rem;
-      color: var(--text-main);
-    }
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 1.1rem;
-    }
-  }
-
   .category-section {
     margin-bottom: 4rem;
     
@@ -195,10 +182,6 @@
       line-height: 1.6;
       color: var(--text-muted);
     }
-  }
-
-  .wide-card {
-    grid-column: 1 / -1;
   }
 
   .specs-box {
