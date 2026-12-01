@@ -52,7 +52,7 @@
             width="200"
             height="300"
           >
-          <div>
+          <div class="game-name">
             {game.name}
           </div>
           <div class="playtime">
@@ -80,7 +80,7 @@
             width="200"
             height="300"
           >
-          <div>
+          <div class="game-name">
             {latestGame.name}
           </div>
           <div class="playtime">
@@ -103,6 +103,7 @@
   #steam-games {
     display: flex;
     justify-content: space-evenly;
+    gap: 1rem;
     margin-top: 1rem;
     margin-bottom: 1rem;
   }
@@ -111,20 +112,46 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    // min-content keeps the card as wide as the cover; long names wrap instead
+    width: min-content;
+    text-align: center;
+    padding: 0.75rem;
+    background: #1a1a1a;
+    border: 1px solid #262626;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      border-color: #660033;
+      transform: translateY(-2px);
+    }
+
+    img {
+      margin-bottom: 0.5rem;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .playtime {
+      color: #b3b3b3;
+    }
   }
 
   .playtime {
     font-size: small;
   }
 
+  // Extra top margin keeps this card from reading as part of the top five row
   #currently-playing {
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+
     #currently-playing-blurb {
-      padding-right: 5px;
       width: 300px;
     }
   }
@@ -137,25 +164,21 @@
       align-items: center;
       img {
         width: 100px;
-        height: 130px;
+        height: auto;
       }
     }
 
     #currently-playing {
-      display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
+      gap: 1rem;
 
       #currently-playing-blurb {
-        padding-right: 5px;
         width: 100%;
       }
     }
 
     .steam-game {
-      padding-top: 5px;
-      padding-bottom: 5px;
+      padding: 0.5rem;
     }
   }
 </style>
