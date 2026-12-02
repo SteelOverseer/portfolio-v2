@@ -62,12 +62,12 @@
         </p>
         <p>
           <br>
-          My mouse is a <a class="beam-link beam-hover" href="https://www.amazon.com/dp/B07L4BM851" target="_blank" rel="noopener noreferrer">Logitech Gaming mouse</a>
+          My mouse is a <a class="beam-link beam-hover" href="https://www.amazon.com/dp/B07L4BM851" target="_blank" rel="noopener noreferrer">Logitech G502</a>
           for custom configuration per game and plenty of buttons.
         </p>
         <p>
           <br>
-          My headset is also <a class="beam-link beam-hover" href="https://www.amazon.com/dp/B081415GCS" target="_blank" rel="noopener noreferrer">Logitech</a>, just to stay on brand.
+          My headset is also a <a class="beam-link beam-hover" href="https://www.amazon.com/dp/B081415GCS" target="_blank" rel="noopener noreferrer">Logitech G733</a>, just to stay on brand.
         </p>
       </div>
     </div>

@@ -1,6 +1,8 @@
 <script>
   import '../style.css'
-  import { Icon } from '@sveltestrap/sveltestrap'
+  import Fa from 'svelte-fa'
+  import { faEnvelope } from '@fortawesome/free-solid-svg-icons'
+  import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons'
   import { onMount } from 'svelte';
   import { preloadData } from '$app/navigation';
   /**
@@ -29,28 +31,13 @@
     </h1>
     <div id="links">
       <a href="mailto:doug@dougschultz.dev" aria-label="Email">
-        <Icon
-          name="envelope"
-          style={
-            "font-size:30px; color: #660033;"
-          }
-        />
+        <Fa icon={faEnvelope} color="#660033" style="font-size: 30px;" />
       </a>
       <a href="https://github.com/SteelOverseer" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-        <Icon
-          name="github"
-          style={
-            "font-size:30px; color: #660033;"
-          }
-        />
+        <Fa icon={faGithub} color="#660033" style="font-size: 30px;" />
       </a>
       <a href="https://www.linkedin.com/in/douglas-schultz-7a9819a7/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-        <Icon
-          name="linkedin"
-          style={
-            "font-size:30px; color: #660033;"
-          }
-        />
+        <Fa icon={faLinkedin} color="#660033" style="font-size: 30px;" />
       </a>
     </div>
     
