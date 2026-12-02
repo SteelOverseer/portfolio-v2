@@ -66,7 +66,7 @@
       alternate="Image of digital cookbook app"
     >
       <p>I've never liked having to rifle through loose paper to find a recipe, so this is my attempt to digitize them completely.</p>
-      <p>The API backend is written in Rust to further my learning in systems languages. Vue is my favorite frontend framework, so I paired it with TypeScript to build out the UI. Recipe information is fully stored in a PostgreSQL database containerized via Docker.</p>
+      <p>The API backend is written in Rust to further my learning in systems languages. Vue is my favorite frontend framework, so I paired it with TypeScript to build out the UI. Recipes are stored in a PostgreSQL database running in Docker.</p>
     </ProjectCard>
 
     <ProjectCard

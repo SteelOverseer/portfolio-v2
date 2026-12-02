@@ -38,10 +38,11 @@
   </div>
   <div>
     <p>
-      I'm a full-stack software engineer who enjoys building cool things and bringing value to my end users.
+      I'm a full-stack software engineer who likes building cool things and making life easier for the people who use them.
       <br><br>
-      Currently, I balance a full-time role engineering robust, high-performance billing software with targeted contract development, 
-      helping build out the technical foundation and scalable solutions for <a class="beam-link beam-hover" href="https://roctechworks.com/#/" target="_blank" rel="noopener noreferrer">RocTechWorks</a>.
+      My day job is at IDI Billing Solutions. Despite the name, it's a lot more than billing: our software handles everything
+      for telecom companies, from selling you a phone and turning it on to you paying the bill.
+      On the side, I do contract work for <a class="beam-link beam-hover" href="https://roctechworks.com/#/" target="_blank" rel="noopener noreferrer">RocTechWorks</a>.
     </p>
 
     <h3>The Fun Stuff</h3>

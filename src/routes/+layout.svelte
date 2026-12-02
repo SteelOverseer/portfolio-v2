@@ -56,7 +56,7 @@
     </div>
     
     <div id="subtext">
-      Full-stack software engineer focused on clean architecture, reliable systems, and building cool things that scale.
+      Full-stack software engineer. Gamer. Magic player.
     </div>
   
     <nav>
