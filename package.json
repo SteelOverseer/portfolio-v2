@@ -6,7 +6,7 @@
 		"dev": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview",
-		"build-db": "python3 ./src/scripts/convertToSqlite.py /home/dschultz/Development/portfolio-v2/src/lib/local_data/oracle-cards-20260614210315.json /home/dschultz/Development/portfolio-v2/src/lib/data",
+		"build-db": "python3 ./src/scripts/convertToSqlite.py",
 		"check": "svelte-kit sync && svelte-check"
 	},
 	"devDependencies": {

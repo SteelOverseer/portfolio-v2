@@ -7,7 +7,7 @@
       <div class="uses-card highlight-card">
         <h3>Development Machine</h3>
         <p>
-          While working on my own projects or contributing to my friend's startup I use a 
+          While working on my own projects or contributing to my friend's startup, I use a 
           <a class="beam-link beam-hover" href="https://system76.com/laptops/lemur" target="_blank" rel="noopener noreferrer">
             System76 Lemur Pro
           </a>.
@@ -25,7 +25,7 @@
           <a class="beam-link beam-hover" href="https://dygma.com/pages/defy" target="_blank" rel="noopener noreferrer">
             Dygma Defy
           </a> split keyboard, running tactile Cherry MX Brown switches. 
-          They make for a very comfortable typing experience, I would recommend giving split keyboards a try!
+          They make for a very comfortable typing experience. I'd recommend giving split keyboards a try!
         </p>
         <p>
           <br>
@@ -35,7 +35,7 @@
 
       <div class="uses-card">
         <h3>Gaming Machine</h3>
-        <p>I built this pc myself, handpicking parts for the most performance I can get:</p>
+        <p>I built this PC myself, handpicking parts for the most performance I can get:</p>
         <ul class="specs-list">
           <li><strong>CPU:</strong> AMD Ryzen 5 5600X (3.7 GHz 6-Core)</li>
           <li><strong>GPU:</strong> EVGA XC3 ULTRA GAMING GeForce RTX 3090 24 GB</li>
@@ -51,9 +51,9 @@
       <div class="uses-card">
         <h3>Gaming Peripherals</h3>
         <p>
-          While gaming, I use an 80% corsair mechanical keyboard with Cherry MX Red switches. 
+          While gaming, I use an 80% Corsair mechanical keyboard with Cherry MX Red switches. 
           The smaller board allows for more room for mouse movements, and I find the lighter push force required for
-          the red switches to be more friendly on my fingers.
+          the red switches to be easier on my fingers.
         </p>
         <p>
           <br>
@@ -86,8 +86,8 @@
           <h3>Editor</h3>
           <p>
             <strong>Visual Studio Code</strong>, customized with extensions for the various programming languages I use.
-            I found <a class="beam-link beam-hover" href="https://marketplace.visualstudio.com/items?itemName=qwtel.sqlite-viewer" target="_blank" rel="noopener noreferrer">this extension</a> for sqlite
-            particularly useful building this site.
+            I found <a class="beam-link beam-hover" href="https://marketplace.visualstudio.com/items?itemName=qwtel.sqlite-viewer" target="_blank" rel="noopener noreferrer">this extension</a> for SQLite
+            particularly useful while building this site.
           </p>
         </div>
 

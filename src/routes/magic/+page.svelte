@@ -12,7 +12,8 @@ import DeckList from "./DeckList.svelte";
   * @property {string} name
   * @property {number} quantity
   * @property {string} type_line
-  * @property {Face} faces
+  * @property {Face[]} faces
+  * @property {string} [error]
 */
 
 /** 
@@ -34,28 +35,34 @@ let flipped = $state(false)
 let activeMobileCard = $state(null);
 let mobileFlip = $state(0)
 
-const getCardsByType = (cards, type) => {
-  return cards.filter(card => {
-    if(card.error) {
-      console.error(`${card.error}: ${card.name}`)
-      return
-    }
+// Each card goes in exactly one section. Order matters: a card with several
+// types (Urza's Saga, Seat of the Synod, artifact creatures) lands in the first
+// matching section, so lands and creatures win over artifact/enchantment.
+const CATEGORY_ORDER = ['creature', 'land', 'planeswalker', 'battle', 'instant', 'sorcery', 'artifact', 'enchantment']
 
-    const cardTypes = card.type_line?.split(' // ')
-    const cardType = cardTypes[0].toLowerCase()
-    
-    return cardType.includes(type)
-  })
+/** @param {Card[]} cards */
+const groupByCategory = (cards) => {
+  /** @type {Record<string, Card[]>} */
+  const groups = Object.fromEntries(CATEGORY_ORDER.map((category) => [category, []]))
+  for (const card of cards) {
+    if (card.error) {
+      console.error(`${card.error}: ${card.name}`)
+      continue
+    }
+    // Double-faced cards are sorted by their front face
+    const frontType = card.type_line?.split(' // ')[0].toLowerCase() ?? ''
+    const category = CATEGORY_ORDER.find((type) => frontType.includes(type))
+    if (category) {
+      groups[category].push(card)
+    } else {
+      console.error(`Uncategorized card: ${card.name} (${card.type_line})`)
+    }
+  }
+  return groups
 }
 
-let commanders = $derived(selectedDeck?.commanders || null);  
-let creatures = $derived(selectedDeck ? getCardsByType(selectedDeck.mainboard, 'creature') : []);
-let instants = $derived(selectedDeck ? getCardsByType(selectedDeck.mainboard, 'instant') : []);
-let planeswalkers = $derived(selectedDeck ? getCardsByType(selectedDeck.mainboard, 'planeswalker') : []);
-let sorceries = $derived(selectedDeck ? getCardsByType(selectedDeck.mainboard, 'sorcery') : []);
-let artifacts = $derived(selectedDeck ? getCardsByType(selectedDeck.mainboard, 'artifact').filter(c => !c.type_line.toLowerCase().includes('creature')) : []);
-let enchantments = $derived(selectedDeck ? getCardsByType(selectedDeck.mainboard, 'enchantment').filter(c => !c.type_line.toLowerCase().includes('creature')) : []);
-let lands = $derived(selectedDeck ? getCardsByType(selectedDeck.mainboard, 'land').filter(c => !c.type_line.toLowerCase().includes('creature')) : []);
+let commanders = $derived(selectedDeck?.commanders || null);
+let groups = $derived(groupByCategory(selectedDeck?.mainboard ?? []));
 
 const handleHover = (value) => {
   hoveredCard = value;
@@ -122,13 +129,14 @@ const handleCardClick = (card) => {
     <div id="deck-view">
       <DeckList 
         {commanders}
-        {creatures}
-        {instants}
-        {planeswalkers}
-        {sorceries}
-        {artifacts}
-        {enchantments}
-        {lands}
+        creatures={groups.creature}
+        instants={groups.instant}
+        planeswalkers={groups.planeswalker}
+        sorceries={groups.sorcery}
+        artifacts={groups.artifact}
+        enchantments={groups.enchantment}
+        battles={groups.battle}
+        lands={groups.land}
         showCardPreview={handleHover}
         {rotateCard}
         {handleCardClick}

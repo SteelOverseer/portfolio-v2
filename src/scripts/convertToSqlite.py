@@ -6,7 +6,7 @@ import argparse
 
 parser = argparse.ArgumentParser(description="A script to create a sqlite database from a scryfall bulk data file.")
 parser.add_argument("filename", type=str, help="The path to the file to process")
-parser.add_argument("outputLocation", type=str, help="The destination path for the output db file")
+parser.add_argument("outputLocation", type=str, nargs="?", default="src/lib/data", help="The destination path for the output db file (default: src/lib/data)")
 parser.add_argument("-n", "--name", type=str, default="scryfallOracleCards", help="Name of the output db file")
 
 args = parser.parse_args()

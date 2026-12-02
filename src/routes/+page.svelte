@@ -22,6 +22,12 @@
    * Current art from the store API, or the legacy URL if the lookup failed.
    * @param {string} appid
    */
+  /** @param {number} minutes */
+  const formatHours = (minutes) => {
+    const hours = Math.round(minutes / 60)
+    return `${hours} ${hours === 1 ? 'Hour' : 'Hours'} Played`
+  }
+
   const gameArt = (appid) =>
     data?.gameArt?.[appid] ?? `https://steamcdn-a.akamaihd.net/steam/apps/${appid}/library_600x900.jpg`
 </script>
@@ -32,16 +38,16 @@
   </div>
   <div>
     <p>
-      I'm a full-stack software engineer that enjoys building cool things and bringing value to my end users.
+      I'm a full-stack software engineer who enjoys building cool things and bringing value to my end users.
       <br><br>
       Currently, I balance a full-time role engineering robust, high-performance billing software with targeted contract development, 
       helping build out the technical foundation and scalable solutions for <a class="beam-link beam-hover" href="https://roctechworks.com/#/" target="_blank" rel="noopener noreferrer">RocTechWorks</a>.
     </p>
 
     <h3>The Fun Stuff</h3>
-    I've been an avid gamer my entire life, a hobby that started while I was young playing 
-    titles like <em>Legend of Zelda</em>, <em>Metroid Prime</em>, and <em>Super Smash Bros.</em> on Nintendo has evolved into playing 
-    a variety of games on my custom built gaming pc. I have an ever growing library on steam, but these are my top 5 played of all time.
+    I've been an avid gamer my entire life. It started with <em>The Legend of Zelda</em>, <em>Metroid Prime</em>, and
+    <em>Super Smash Bros.</em> on Nintendo, and has grown into a wide variety of games on my custom-built gaming PC.
+    My Steam library keeps growing, but these are my top five most-played of all time.
     <br>
     <div id="steam-games">
       {#each topFiveGames as game}
@@ -56,7 +62,7 @@
             {game.name}
           </div>
           <div class="playtime">
-            {Math.round(game.playtime_forever / 60)} Hours Played
+            {formatHours(game.playtime_forever)}
           </div>
         </div>
       {/each}
@@ -84,7 +90,7 @@
             {latestGame.name}
           </div>
           <div class="playtime">
-            {Math.round(latestGame.playtime_forever / 60)} Hours Played
+            {formatHours(latestGame.playtime_forever)}
           </div>
         </div>
       {/if}
@@ -93,7 +99,7 @@
       <p>
         Beyond video games, my biggest passion is <strong>Magic: The Gathering</strong>. 
         I've been playing casually since 2007, and now I meet up with friends weekly to play Commander.
-        Head on over to the library tab to check out some of my commanders!
+        Head on over to the Library tab to check out some of my commanders!
       </p>
     <br>
   </div>

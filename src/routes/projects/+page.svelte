@@ -53,9 +53,9 @@
       imagePath={cardfinderoutput}
       alternate="Example output of missing card finder application"
     >
-      <p>A project I worked on to help manage my Magic: the Gathering decks.</p>
+      <p>A project I worked on to help manage my Magic: The Gathering decks.</p>
       <p>The program iterates over my decklists and my collection file and outputs a list of cards I need to finish my decks. It parses and loads a collection file into a hash map, then loops over the cards in each deck file and compares those cards to a running count of what's left in the collection.</p>
-      <p>There is a configuration file that enables the prioritization of specific decks, formats, and even mark decks as foil-only.</p>
+      <p>A configuration file lets me prioritize specific decks or formats, and even mark decks as foil-only.</p>
     </ProjectCard>
 
     <ProjectCard 
@@ -66,7 +66,7 @@
       alternate="Image of digital cookbook app"
     >
       <p>I've never liked having to rifle through loose paper to find a recipe, so this is my attempt to digitize them completely.</p>
-      <p>The API backend is written in Rust to further my learning in systems languages. Vue is my favorite frontend framework, so I paired it with TypeScript to build out the UI interface. Recipe information is fully stored in a PostgreSQL database containerized via Docker.</p>
+      <p>The API backend is written in Rust to further my learning in systems languages. Vue is my favorite frontend framework, so I paired it with TypeScript to build out the UI. Recipe information is fully stored in a PostgreSQL database containerized via Docker.</p>
     </ProjectCard>
 
     <ProjectCard
@@ -77,7 +77,7 @@
       alternate="Game of life TUI interface loop"
     >
       <p>I wanted to explore building modern Terminal User Interfaces (TUIs) and had a recent interest in Conway's Game of Life.</p>
-      <p>This implementation runs safely inside standard terminal emulators and runs an animated preview using basic blinker pattern.</p>
+      <p>It runs in any standard terminal emulator; the preview shows a basic blinker pattern.</p>
       {#if detectedOs}
         {@const download = gameOfLifeDownloads[detectedOs]}
         <a class="download-button" href={download.url} download>
@@ -94,7 +94,7 @@
       imagePath={gameoflife}
       alternate="Game of life browser layout"
     >
-      <p>Using Rust and the Leptos web framework to build a high-performance Game of Life execution engine targeting WebAssembly directly in the browser.</p>
+      <p>I used Rust and the Leptos web framework to build a Game of Life engine that compiles to WebAssembly and runs in the browser.</p>
     </ProjectCard>
 
     <ProjectCard
@@ -105,7 +105,7 @@
       alternate="Image of time tracker app"
     >
       <p>A project I worked on to familiarize myself with React.</p>
-      <p>I have a need to track my time for contracting work which gave me the idea.</p>
+      <p>I need to track my time for contract work, which gave me the idea.</p>
     </ProjectCard>
     
   </div>
