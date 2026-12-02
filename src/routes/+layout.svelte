@@ -31,13 +31,13 @@
     </h1>
     <div id="links">
       <a href="mailto:doug@dougschultz.dev" aria-label="Email">
-        <Fa icon={faEnvelope} color="#660033" style="font-size: 30px;" />
+        <Fa icon={faEnvelope} style="font-size: 30px;" />
       </a>
       <a href="https://github.com/SteelOverseer" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-        <Fa icon={faGithub} color="#660033" style="font-size: 30px;" />
+        <Fa icon={faGithub} style="font-size: 30px;" />
       </a>
       <a href="https://www.linkedin.com/in/douglas-schultz-7a9819a7/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-        <Fa icon={faLinkedin} color="#660033" style="font-size: 30px;" />
+        <Fa icon={faLinkedin} style="font-size: 30px;" />
       </a>
     </div>
     
@@ -80,6 +80,18 @@
         flex-direction: row;
         justify-content: space-evenly;
         width: 8rem;
+
+        // Light icons for contrast on #131313; hover glow matches .beam-hover links
+        a {
+          color: #d9d9d9;
+          transition: color 0.2s ease, filter 0.2s ease;
+
+          &:hover,
+          &:focus-visible {
+            color: #ffffff;
+            filter: drop-shadow(0 0 6px rgba(0, 255, 102, 0.8)) drop-shadow(0 0 12px rgba(0, 255, 102, 0.4));
+          }
+        }
       }
 
       #subtext {

@@ -132,7 +132,6 @@
     max-width: 900px;
     margin: 0 auto;
     padding: 2rem 1rem;
-    font-family: system-ui, -apple-system, sans-serif;
     color: var(--text-main);
   }
 

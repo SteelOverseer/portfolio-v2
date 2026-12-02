@@ -1,11 +1,22 @@
+/* Variable fonts cover every weight from 200 to 700 */
 @font-face {
-	font-family: 'Sentient', serif;
-	src: url('/fonts/Sentient-Light.ttf');
-	font-style: light;
+	font-family: 'Sentient';
+	src: url('/fonts/Sentient-Variable.woff2') format('woff2');
+	font-weight: 200 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Sentient';
+	src: url('/fonts/Sentient-VariableItalic.woff2') format('woff2');
+	font-weight: 200 700;
+	font-style: italic;
+	font-display: swap;
 }
 
 hr {
-	border: 1px, solid, #660033;
+	border: none;
 	background-color: #660033;
 	height: 3px;
 }
