@@ -1,3 +1,8 @@
+<svelte:head>
+  <title>Uses | Douglas Schultz</title>
+  <meta property="og:title" content="Uses | Douglas Schultz" />
+</svelte:head>
+
 <div id="uses">
   <section class="category-section">
     <h2>Hardware</h2>
@@ -29,7 +34,7 @@
         </p>
         <p>
           <br>
-          I also use a <a class="beam-link beam-hover" href="https://www.amazon.com/dp/B0CX18LHWS?ref_=ppx_hzsearch_conn_dt_b_fed_asin_title_1&th=1" target="_blank" rel="noopener noreferrer">vertical mouse</a>, doubling down on the ergonomics.
+          I also use a <a class="beam-link beam-hover" href="https://www.amazon.com/dp/B0CX18LHWS" target="_blank" rel="noopener noreferrer">vertical mouse</a>, doubling down on the ergonomics.
         </p>
       </div>
 
@@ -57,12 +62,12 @@
         </p>
         <p>
           <br>
-          My mouse is a <a class="beam-link beam-hover" href="https://www.amazon.com/dp/B07L4BM851?ref_=ppx_hzsearch_conn_dt_b_fed_asin_title_2&th=1" target="_blank" rel="noopener noreferrer">Logitech Gaming mouse</a>
+          My mouse is a <a class="beam-link beam-hover" href="https://www.amazon.com/dp/B07L4BM851" target="_blank" rel="noopener noreferrer">Logitech Gaming mouse</a>
           for custom configuration per game and plenty of buttons.
         </p>
         <p>
           <br>
-          My headset is also <a class="beam-link beam-hover" href="https://www.amazon.com/dp/B081415GCS?ref_=ppx_hzsearch_conn_dt_b_fed_asin_title_2&th=1" target="_blank" rel="noopener noreferrer">Logitech</a>, just to stay on brand.
+          My headset is also <a class="beam-link beam-hover" href="https://www.amazon.com/dp/B081415GCS" target="_blank" rel="noopener noreferrer">Logitech</a>, just to stay on brand.
         </p>
       </div>
     </div>

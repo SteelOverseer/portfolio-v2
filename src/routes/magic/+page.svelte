@@ -95,6 +95,11 @@ const handleCardClick = (card) => {
 
 </script>
 
+<svelte:head>
+  <title>Library | Douglas Schultz</title>
+  <meta property="og:title" content="Library | Douglas Schultz" />
+</svelte:head>
+
 <nav id="magic-nav">
   {#each decks as deck}
     <button class="image-button" onclick={() => selectedDeck = deck} >

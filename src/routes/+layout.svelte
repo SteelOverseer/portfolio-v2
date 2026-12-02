@@ -16,7 +16,6 @@
       await Promise.all([
         preloadData('/magic'),
       ]);
-      console.log('Server routes successfully preloaded in the background.');
     } catch (error) {
       console.error('Background preloading failed:', error);
     }
@@ -29,7 +28,7 @@
       Douglas Schultz
     </h1>
     <div id="links">
-      <a href="mailto:doug@dougschultz.dev" target="_blank">
+      <a href="mailto:doug@dougschultz.dev" aria-label="Email">
         <Icon
           name="envelope"
           style={
@@ -37,7 +36,7 @@
           }
         />
       </a>
-      <a href="https://github.com/SteelOverseer" target="_blank">
+      <a href="https://github.com/SteelOverseer" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
         <Icon
           name="github"
           style={
@@ -45,7 +44,7 @@
           }
         />
       </a>
-      <a href="https://www.linkedin.com/in/douglas-schultz-7a9819a7/" target="_blank">
+      <a href="https://www.linkedin.com/in/douglas-schultz-7a9819a7/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
         <Icon
           name="linkedin"
           style={

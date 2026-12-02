@@ -33,6 +33,11 @@
   });
 </script>
 
+<svelte:head>
+  <title>Projects | Douglas Schultz</title>
+  <meta property="og:title" content="Projects | Douglas Schultz" />
+</svelte:head>
+
 <div id="projects">
   <div class="cards-container">    
     <ProjectCard

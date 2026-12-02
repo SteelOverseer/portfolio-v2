@@ -32,6 +32,11 @@
     data?.gameArt?.[appid] ?? `https://steamcdn-a.akamaihd.net/steam/apps/${appid}/library_600x900.jpg`
 </script>
 
+<svelte:head>
+  <title>Douglas Schultz</title>
+  <meta property="og:title" content="Douglas Schultz" />
+</svelte:head>
+
 <div id="about">
   <div>
     <h2>Hi, I'm Doug</h2>
