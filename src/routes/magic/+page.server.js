@@ -37,7 +37,9 @@ export const load = async () => {
   );
 
   const uniqueNames = new Set();
-  const regex = /^(\d+)\s+([^(\n]+?)\s+\(([^)]+)\)\s+(\d+)(?:\s+\*[A-Z]\*)?$/i;
+  // "<qty> <name> (<set>) <collector number> [*F*]". Collector numbers aren't
+  // always digits: promos (257p), variants (83c), The List (ORI-221), U6, 1F.
+  const regex = /^(\d+)\s+([^(\n]+?)\s+\(([^)]+)\)\s+(\S+?)(?:\s+\*[A-Z]\*)?$/i;
 
   filePayloads.forEach(file => {
     file.text.split(/\r?\n/).forEach(line => {
@@ -104,17 +106,21 @@ export const load = async () => {
       }
 
       const match = line.match(regex);
-      if (match) {
-        const quantity = parseInt(match[1], 10);
-        const name = cleanName(match[2]);
-        const details = allCards[name] || { error: 'Card data missing from local database' };
+      if (!match) {
+        // Surface unparseable lines in the build log instead of silently dropping cards
+        console.warn(`Skipping unparseable line in ${file.name}: ${line}`);
+        return;
+      }
 
-        const cardObject = { quantity, ...details };
-        if (isCommanderSection) {
-          commanderCards.push(cardObject);
-        } else {
-          mainboardCards.push(cardObject);
-        }
+      const quantity = parseInt(match[1], 10);
+      const name = cleanName(match[2]);
+      const details = allCards[name] || { name, error: 'Card data missing from local database' };
+
+      const cardObject = { quantity, ...details };
+      if (isCommanderSection) {
+        commanderCards.push(cardObject);
+      } else {
+        mainboardCards.push(cardObject);
       }
     });
 
