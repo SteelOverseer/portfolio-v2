@@ -152,7 +152,7 @@ const handleCardClick = (card) => {
   <meta property="og:title" content="Library | Douglas Schultz" />
 </svelte:head>
 
-<nav id="magic-nav">
+<nav id="magic-nav" class:has-selection={selectedDeck != null}>
   {#each decks as deck}
     <button
       class="image-button"
@@ -264,6 +264,24 @@ const handleCardClick = (card) => {
         width: 100%;
         height: 100%;
         object-fit: cover;
+      }
+    }
+
+    .image-button {
+      transition: opacity 0.2s ease, filter 0.2s ease;
+    }
+
+    // Fade the other commanders once a deck is picked so the selected one stands out
+    &.has-selection .image-button {
+      &[aria-pressed="false"] {
+        opacity: 0.4;
+        filter: grayscale(60%);
+      }
+
+      &:hover,
+      &:focus-visible {
+        opacity: 1;
+        filter: none;
       }
     }
   }
