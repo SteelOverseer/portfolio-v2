@@ -2,341 +2,93 @@
 import Fa from 'svelte-fa';
 import { faArrowsRotate } from '@fortawesome/free-solid-svg-icons';
 
+/**
+ * @typedef {{ title: string, cards: any[] }} Section
+ */
+
+/** @type {{
+ *   commanders?: any[] | null,
+ *   sections?: Section[],
+ *   showCardPreview: (card: any) => void,
+ *   rotateCard: (card: any) => void,
+ *   handleCardClick: (card: any) => void
+ * }} */
 let {
   commanders = null,
-  creatures = null,
-  artifacts = null,
-  instants = null,
-  sorceries = null,
-  planeswalkers = null,
-  lands = null,
-  enchantments = null,
-  battles = null,
+  sections = [],
   showCardPreview,
   rotateCard,
   handleCardClick
 } = $props();
 
-const formatMainName = (name) => {
-  return name.split(' // ')[0]
-}
+/** @param {string} name */
+const formatMainName = (name) => name.split(' // ')[0]
+
+/** @param {any} card */
+const isDoubleFaced = (card) => card.name.includes(' // ') && card.faces?.length > 1
+
+/** Counts copies, not unique cards, so a deck's sections add up to its size
+ * @param {any[]} cards */
+const countCards = (cards) => cards.reduce((total, card) => total + (card.quantity || 1), 0)
 </script>
 
+{#snippet cardRow(/** @type {any} */ card, /** @type {boolean} */ isCommander)}
+  <!-- Hover previews for mouse users; the button's focus does the same for keyboard users -->
+  <!-- svelte-ignore a11y_no_static_element_interactions -->
+  <div
+    class="card-row"
+    class:premium-banner={isCommander}
+    style={isCommander ? `--art-url: url('${card.faces?.[0]?.art_crop || ''}')` : undefined}
+    onmouseenter={() => showCardPreview(card)}
+  >
+    <button
+      type="button"
+      class="card-name-btn"
+      onfocus={() => showCardPreview(card)}
+      onclick={() => handleCardClick(card)}
+    >
+      {#if !isCommander}
+        <span class="quantity">{card.quantity || 1}</span>
+      {/if}
+      <span class="card-name">{formatMainName(card.name)}</span>
+    </button>
+
+    {#if isDoubleFaced(card)}
+      <button
+        type="button"
+        class="rotate-card"
+        aria-label={`Flip ${formatMainName(card.name)}`}
+        onfocus={() => showCardPreview(card)}
+        onclick={() => rotateCard(card)}
+      >
+        <Fa icon={faArrowsRotate} />
+      </button>
+    {/if}
+  </div>
+{/snippet}
+
 <div id="decklist">
-  {#if commanders != null}
+  {#if commanders?.length}
     <div class="category-block">
-      <h3>Commander</h3>
+      <h3>{commanders.length > 1 ? 'Commanders' : 'Commander'}</h3>
       <hr>
       {#each commanders as commander}
-        <div
-          class="card-row premium-banner" 
-          role="button"
-          tabindex="-1"
-          style="--art-url: url('{commander.faces?.[0]?.art_crop || ''}')"
-          onmouseenter={() => showCardPreview(commander)}
-          onclick={() => handleCardClick(commander)}
-          onkeydown={(e) => e.key === 'Enter' && handleCardClick(commander)}
-        >
-          <button 
-            type="button"
-            class="card-name-btn"
-          >
-            <span class="card-name">{formatMainName(commander.name)}</span>
-          </button>
-
-          {#if commander.name.includes('//')}
-            <button
-              type="button"
-              class="rotate-card"
-              onclick={() => rotateCard()}
-            >
-              <Fa icon={faArrowsRotate} />
-            </button>
-          {/if}
-        </div>
+        {@render cardRow(commander, true)}
       {/each}
     </div>
   {/if}
 
-  {#if creatures != null && creatures.length > 0}
-    <div class="category-block">
-      <h3>Creatures</h3>
-      <hr>
-      {#each creatures as creature}
-        <div 
-          class="card-row"
-          role="button"
-          tabindex="-1"
-          onmouseenter={() => showCardPreview(creature)}
-          onclick={() => handleCardClick(creature)}
-          onkeydown={(e) => e.key === 'Enter' && handleCardClick(creature)}
-        >
-          <button 
-            type="button"
-            class="card-name-btn"
-          >
-            <span class="quantity">{creature.quantity || 1}</span>
-            <span class="card-name">{formatMainName(creature.name)}</span>
-          </button>
-          {#if creature.name.includes(' // ') && creature.faces.length > 1}
-            <button
-              type="button"
-              class="rotate-card"
-              onclick={() => rotateCard()}
-            >
-              <Fa icon={faArrowsRotate} />
-            </button>
-          {/if}
-
-        </div>
-      {/each}
-    </div>
-  {/if}
-
-  {#if instants != null && instants.length > 0}
-    <div class="category-block">
-      <h3>Instants</h3>
-      <hr>
-      {#each instants as instant}
-        <div 
-          class="card-row"
-          role="button"
-          tabindex="-1"
-          onmouseenter={() => showCardPreview(instant)}
-          onclick={() => handleCardClick(instant)}
-          onkeydown={(e) => e.key === 'Enter' && handleCardClick(instant)}
-        >
-          <button 
-            type="button"
-            class="card-name-btn"
-          >
-            <span class="quantity">{instant.quantity || 1}</span>
-            <span class="card-name">{formatMainName(instant.name)}</span>
-          </button>
-
-          {#if instant.name.includes('//') && instant.faces.length > 1}
-            <button
-              type="button"
-              class="rotate-card"
-              onclick={() => rotateCard()}
-            >
-              <Fa icon={faArrowsRotate} />
-            </button>
-          {/if}
-        </div>
-      {/each}
-    </div>
-  {/if}
-
-  {#if sorceries != null && sorceries.length > 0}
-    <div class="category-block">
-      <h3>Sorceries</h3>
-      <hr>
-      {#each sorceries as sorcery}
-        <div 
-          class="card-row"
-          role="button"
-          tabindex="-1"
-          onmouseenter={() => showCardPreview(sorcery)}
-          onclick={() => handleCardClick(sorcery)}
-          onkeydown={(e) => e.key === 'Enter' && handleCardClick(sorcery)}
-        >
-          <button 
-            type="button"
-            class="card-name-btn"
-          >
-            <span class="quantity">{sorcery.quantity || 1}</span>
-            <span class="card-name">{formatMainName(sorcery.name)}</span>
-          </button>
-
-          {#if sorcery.name.includes('//') && sorcery.faces.length > 1}
-            <button
-              type="button"
-              class="rotate-card"
-              onclick={() => rotateCard()}
-            >
-              <Fa icon={faArrowsRotate} />
-            </button>
-          {/if}
-        </div>
-      {/each}
-    </div>
-  {/if}
-
-  {#if artifacts != null && artifacts.length > 0}
-    <div class="category-block">
-      <h3>Artifacts</h3>
-      <hr>
-      {#each artifacts as artifact}
-        <div 
-          class="card-row"
-          role="button"
-          tabindex="-1"
-          onmouseenter={() => showCardPreview(artifact)}
-          onclick={() => handleCardClick(artifact)}
-          onkeydown={(e) => e.key === 'Enter' && handleCardClick(artifact)}
-        >
-          <button 
-            type="button"
-            class="card-name-btn"
-          >
-            <span class="quantity">{artifact.quantity || 1}</span>
-            <span class="card-name">{formatMainName(artifact.name)}</span>
-          </button>
-
-          {#if artifact.name.includes('//') && artifact.faces.length > 1}
-            <button
-              type="button"
-              class="rotate-card"
-              onclick={() => rotateCard()}
-            >
-              <Fa icon={faArrowsRotate} />
-            </button>
-          {/if}
-        </div>
-      {/each}
-    </div>
-  {/if}
-
-  {#if enchantments != null && enchantments.length > 0}
-    <div class="category-block">
-      <h3>Enchantments</h3>
-      <hr>
-      {#each enchantments as enchantment}
-        <div 
-          class="card-row"
-          role="button"
-          tabindex="-1"
-          onmouseenter={() => showCardPreview(enchantment)}
-          onclick={() => handleCardClick(enchantment)}
-          onkeydown={(e) => e.key === 'Enter' && handleCardClick(enchantment)}
-        >
-          <button 
-            type="button"
-            class="card-name-btn"
-          >
-            <span class="quantity">{enchantment.quantity || 1}</span>
-            <span class="card-name">{formatMainName(enchantment.name)}</span>
-          </button>
-
-          {#if enchantment.name.includes('//') && enchantment.faces.length > 1}
-            <button
-              type="button"
-              class="rotate-card"
-              onclick={() => rotateCard()}
-            >
-              <Fa icon={faArrowsRotate} />
-            </button>
-          {/if}
-        </div>
-      {/each}
-    </div>
-  {/if}
-
-  {#if planeswalkers != null && planeswalkers.length > 0}
-    <div class="category-block">
-      <h3>Planeswalkers</h3>
-      <hr>
-      {#each planeswalkers as planeswalker}
-        <div 
-          class="card-row"
-          role="button"
-          tabindex="-1"
-          onmouseenter={() => showCardPreview(planeswalker)}
-          onclick={() => handleCardClick(planeswalker)}
-          onkeydown={(e) => e.key === 'Enter' && handleCardClick(planeswalker)}
-        >
-          <button 
-            type="button"
-            class="card-name-btn"
-          >
-            <span class="quantity">{planeswalker.quantity || 1}</span>
-            <span class="card-name">{formatMainName(planeswalker.name)}</span>
-          </button>
-
-          {#if planeswalker.name.includes('//') && planeswalker.faces.length > 1}
-            <button
-              type="button"
-              class="rotate-card"
-              onclick={() => rotateCard()}
-            >
-              <Fa icon={faArrowsRotate} />
-            </button>
-          {/if}
-        </div>
-      {/each}
-    </div>
-  {/if}
-
-  {#if battles != null && battles.length > 0}
-    <div class="category-block">
-      <h3>Battles</h3>
-      <hr>
-      {#each battles as battle}
-        <div 
-          class="card-row"
-          role="button"
-          tabindex="-1"
-          onmouseenter={() => showCardPreview(battle)}
-          onclick={() => handleCardClick(battle)}
-          onkeydown={(e) => e.key === 'Enter' && handleCardClick(battle)}
-        >
-          <button 
-            type="button"
-            class="card-name-btn"
-          >
-            <span class="quantity">{battle.quantity || 1}</span>
-            <span class="card-name">{formatMainName(battle.name)}</span>
-          </button>
-
-          {#if battle.name.includes('//') && battle.faces.length > 1}
-            <button
-              type="button"
-              class="rotate-card"
-              onclick={() => rotateCard()}
-            >
-              <Fa icon={faArrowsRotate} />
-            </button>
-          {/if}
-        </div>
-      {/each}
-    </div>
-  {/if}
-
-  {#if lands != null && lands.length > 0}
-    <div class="category-block">
-      <h3>Lands</h3>
-      <hr>
-      {#each lands as land}
-        <div 
-          class="card-row"
-          role="button"
-          tabindex="-1"
-          onmouseenter={() => showCardPreview(land)}
-          onclick={() => handleCardClick(land)}
-          onkeydown={(e) => e.key === 'Enter' && handleCardClick(land)}
-        >
-          <button 
-            type="button"
-            class="card-name-btn"
-          >
-            <span class="quantity">{land.quantity || 1}</span>
-            <span class="card-name">{formatMainName(land.name)}</span>
-          </button>
-
-          {#if land.name.includes('//') && land.faces.length > 1}
-            <button
-              type="button"
-              class="rotate-card"
-              onclick={() => rotateCard()}
-            >
-              <Fa icon={faArrowsRotate} />
-            </button>
-          {/if}
-        </div>
-      {/each}
-    </div>
-  {/if}
+  {#each sections as section}
+    {#if section.cards.length > 0}
+      <div class="category-block">
+        <h3>{section.title} <span class="count">({countCards(section.cards)})</span></h3>
+        <hr>
+        {#each section.cards as card}
+          {@render cardRow(card, false)}
+        {/each}
+      </div>
+    {/if}
+  {/each}
 </div>
 
 <style lang="scss">
@@ -366,6 +118,11 @@ const formatMainName = (name) => {
     color: #e0e0e0;
     text-transform: uppercase;
     letter-spacing: 0.05em;
+
+    .count {
+      color: #888888;
+      font-weight: 400;
+    }
   }
 
   hr {
@@ -414,6 +171,12 @@ const formatMainName = (name) => {
     display: flex;
     flex-direction: row;
 
+    &:focus-visible {
+      outline: 2px solid #d9d9d9;
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
     .quantity {
       font-weight: 700;
       color: #888888;
@@ -446,7 +209,8 @@ const formatMainName = (name) => {
     border-radius: 4px;
     transition: all 0s ease-in-out;
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       opacity: 1 !important;
       background-color: rgba(255, 255, 255, 0.15);
       color: #00cc44;

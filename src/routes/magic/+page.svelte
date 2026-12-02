@@ -1,5 +1,7 @@
 <script>
 import DeckList from "./DeckList.svelte";
+import { afterNavigate, pushState } from "$app/navigation";
+import { page } from "$app/state";
 
 /**
   * @typedef {Object} Face
@@ -28,8 +30,29 @@ let { data } = $props();
 
 const decks = $derived([...(data.decks || [])].sort((a, b) => a.deckName.localeCompare(b.deckName)))
 
-let selectedDeck = $state(null)
-let hoveredCard = $state(null);
+// The selected deck lives in the URL (?deck=Name) so decks can be linked to.
+// This page is prerendered, so the query string can only be read in the
+// browser: afterNavigate picks up the deck the page was opened with, and
+// pushState records each pick as a history entry so back/forward work.
+/** @type {string | null} */
+let initialDeckName = $state(null)
+afterNavigate(({ to }) => {
+  initialDeckName = to?.url.searchParams.get('deck') ?? null
+})
+
+const selectedDeckName = $derived(page.state.deck ?? initialDeckName)
+const selectedDeck = $derived(decks.find((deck) => deck.deckName === selectedDeckName) ?? null)
+
+/** @param {Deck} deck */
+const selectDeck = (deck) => {
+  if (deck.deckName === selectedDeckName) return
+  const url = new URL(page.url)
+  url.searchParams.set('deck', deck.deckName)
+  pushState(url, { deck: deck.deckName })
+}
+
+// raw (not proxied) so handleHover can compare it to the card it's given
+let hoveredCard = $state.raw(null);
 let cardPreview = $state(null)
 let flipped = $state(false)
 let activeMobileCard = $state(null);
@@ -63,20 +86,36 @@ const groupByCategory = (cards) => {
 
 let commanders = $derived(selectedDeck?.commanders || null);
 let groups = $derived(groupByCategory(selectedDeck?.mainboard ?? []));
+// Display order of the decklist sections
+let sections = $derived([
+  { title: 'Creatures', cards: groups.creature },
+  { title: 'Instants', cards: groups.instant },
+  { title: 'Sorceries', cards: groups.sorcery },
+  { title: 'Artifacts', cards: groups.artifact },
+  { title: 'Enchantments', cards: groups.enchantment },
+  { title: 'Planeswalkers', cards: groups.planeswalker },
+  { title: 'Battles', cards: groups.battle },
+  { title: 'Lands', cards: groups.land }
+]);
 
+/** @param {Card} value */
 const handleHover = (value) => {
+  // Hover and focus both land here; ignore repeats so a flipped card stays flipped
+  if (hoveredCard === value) return
   hoveredCard = value;
   flipped = false
   cardPreview = hoveredCard.faces[0].large;
 }
 
-const rotateCard = () => {
+/** @param {Card} card */
+const rotateCard = (card) => {
   if (window.innerWidth <= 800) {
     mobileFlip = 1
-    activeMobileCard = hoveredCard
+    activeMobileCard = card
     return;
   }
 
+  handleHover(card)
   flipped = !flipped
   
   if (flipped) {
@@ -87,6 +126,17 @@ const rotateCard = () => {
   }
 }
 
+const closeMobileCard = () => {
+  activeMobileCard = null
+  mobileFlip = 0
+}
+
+/** @param {KeyboardEvent} event */
+const handleKeydown = (event) => {
+  if (event.key === 'Escape' && activeMobileCard) closeMobileCard()
+}
+
+/** @param {Card} card */
 const handleCardClick = (card) => {
   if (window.innerWidth <= 800) {
     activeMobileCard = card;
@@ -95,6 +145,8 @@ const handleCardClick = (card) => {
 
 </script>
 
+<svelte:window onkeydown={handleKeydown} />
+
 <svelte:head>
   <title>Library | Douglas Schultz</title>
   <meta property="og:title" content="Library | Douglas Schultz" />
@@ -102,7 +154,11 @@ const handleCardClick = (card) => {
 
 <nav id="magic-nav">
   {#each decks as deck}
-    <button class="image-button" onclick={() => selectedDeck = deck} >
+    <button
+      class="image-button"
+      aria-pressed={selectedDeck === deck}
+      onclick={() => selectDeck(deck)}
+    >
       {#if deck.commanders && deck.commanders.length > 0}
         {#if deck.commanders.length >= 2}
           <div class="partner-split-container">
@@ -134,14 +190,7 @@ const handleCardClick = (card) => {
     <div id="deck-view">
       <DeckList 
         {commanders}
-        creatures={groups.creature}
-        instants={groups.instant}
-        planeswalkers={groups.planeswalker}
-        sorceries={groups.sorcery}
-        artifacts={groups.artifact}
-        enchantments={groups.enchantment}
-        battles={groups.battle}
-        lands={groups.land}
+        {sections}
         showCardPreview={handleHover}
         {rotateCard}
         {handleCardClick}
@@ -162,7 +211,8 @@ const handleCardClick = (card) => {
     <button 
       class="mobile-card-overlay" 
       role="dialog"
-      onclick={() => {activeMobileCard = null; mobileFlip = 0;}}
+      aria-label="Close card preview"
+      onclick={closeMobileCard}
     >
       <div class="modal-content">
         <img 
