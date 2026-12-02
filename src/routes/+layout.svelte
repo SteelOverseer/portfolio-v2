@@ -5,6 +5,7 @@
   import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons'
   import { onMount } from 'svelte';
   import { preloadData } from '$app/navigation';
+  import { page } from '$app/state';
   /**
    * @typedef {Object} Props
    * @property {import('svelte').Snippet} [children]
@@ -12,6 +13,17 @@
 
   /** @type {Props} */
   let { children } = $props();
+
+  const navLinks = [
+    { href: '/', label: 'About' },
+    { href: '/projects', label: 'Projects' },
+    { href: '/magic', label: 'Library' },
+    { href: '/uses', label: 'Uses' }
+  ];
+
+  /** @param {string} href */
+  const isCurrent = (href) =>
+    href === '/' ? page.url.pathname === '/' : page.url.pathname.startsWith(href);
 
   onMount(async () => {
     try {
@@ -46,10 +58,9 @@
     </div>
   
     <nav>
-      <a href="/">About</a>
-      <a href="/projects">Projects</a>
-      <a href="/magic">Library</a>
-      <a href="/uses">Uses</a>
+      {#each navLinks as link}
+        <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>{link.label}</a>
+      {/each}
     </nav>
   </div>
 
@@ -69,6 +80,8 @@
     
     #header {
       border-bottom: 5px solid #660033;
+      // Faint maroon wash that fades out before the text so contrast is unaffected
+      background: linear-gradient(180deg, rgba(102, 0, 51, 0.35) 0%, rgba(102, 0, 51, 0) 100%);
       width: 100%;
       display: flex;
       flex-direction: column;
@@ -110,6 +123,20 @@
         
         a {
           font-size: x-large;
+          text-decoration: none;
+          padding-bottom: 4px;
+          // Transparent border keeps every link the same height as the current one
+          border-bottom: 3px solid transparent;
+          transition: text-shadow 0.2s ease, border-color 0.2s ease;
+
+          &:hover,
+          &:focus-visible {
+            text-shadow: 0 0 10px rgba(0, 255, 102, 0.8), 0 0 20px rgba(0, 255, 102, 0.4);
+          }
+
+          &[aria-current='page'] {
+            border-bottom-color: #660033;
+          }
         }
       }
     }
